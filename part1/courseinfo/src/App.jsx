@@ -11,21 +11,50 @@ const Header = ({courseTitle}) => {
   )
 } 
 
+const Part = ({partNo}) => {
+  return(
+    <>
+
+    <p>
+        {partNo.name} {partNo.exc}
+    </p>
+
+    </>
+  )
+}
+
 const Content = ({partNo1, exerciseNo1, partNo2, exerciseNo2, partNo3, exerciseNo3}) => {
       
         console.log('content comp working properly')
       
   return(
     <>
-      <p>
-        {partNo1} {exerciseNo1}
-      </p>
-      <p>
-        {partNo2} {exerciseNo2}
-      </p>
-      <p>
-        {partNo3} {exerciseNo3}
-      </p>
+      
+    <Part
+    
+      partNo = {{
+        name: partNo1,
+        exc: exerciseNo1
+      }}
+
+    />
+    <Part
+    
+      partNo = {{
+        name: partNo2,
+        exc: exerciseNo2
+      }}
+    
+    />
+    <Part
+    
+      partNo = {{
+        name: partNo3,
+        exc: exerciseNo3
+      }}
+    
+    />
+
     </>
   )
 }
