@@ -49,7 +49,3 @@ Each exercise application (built with Vite and React) is located in its own subd
 - **Frontend:** React, JavaScript (ES6+), JSX, HTML5, CSS3
 - **Build Tool:** Vite
 - **Version Control:** Git & GitHub
-<<<<<<< HEAD
-=======
-
->>>>>>> 2b08038 (part1: exercise 1.1 courseinfo step 1)
