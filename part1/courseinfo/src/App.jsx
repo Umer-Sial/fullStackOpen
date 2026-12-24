@@ -1,114 +1,77 @@
-const Header = ({courseTitle}) => {
-  
-    
-      console.log('header component working')
-    
-  return(
+const Header = ({ courseTitle }) => {
+  console.log("header component working");
+
+  return (
     <>
-    <h1>{courseTitle}</h1>
-
+      <h1>{courseTitle}</h1>
     </>
-  )
-} 
+  );
+};
 
-const Part = ({partNo}) => {
-  return(
+const Part = ({ partNo }) => {
+  return (
     <>
-
-    <p>
-        {partNo.name} {partNo.exc}
-    </p>
-
+      <p>
+        {partNo.name} {partNo.exercises}
+      </p>
     </>
-  )
-}
+  );
+};
 
-const Content = ({partNo1, exerciseNo1, partNo2, exerciseNo2, partNo3, exerciseNo3}) => {
-      
-        console.log('content comp working properly')
-      
-  return(
+const Content = ({ part1, part2, part3 }) => {
+  console.log("content comp working properly");
+
+  return (
     <>
-      
-    <Part
-    
-      partNo = {{
-        name: partNo1,
-        exc: exerciseNo1
-      }}
+      <Part partNo={part1} />
 
-    />
-    <Part
-    
-      partNo = {{
-        name: partNo2,
-        exc: exerciseNo2
-      }}
-    
-    />
-    <Part
-    
-      partNo = {{
-        name: partNo3,
-        exc: exerciseNo3
-      }}
-    
-    />
+      <Part partNo={part2} />
 
+      <Part partNo={part3} />
     </>
-  )
-}
+  );
+};
 
-const Total = ({exerciseNo1, exerciseNo2, exerciseNo3} ) => {
+const Total = ({ exerciseNo1, exerciseNo2, exerciseNo3 }) => {
+  console.log("total comp working properly");
 
-    
-      console.log('total comp working properly')
-    
-
-  return(
+  return (
     <>
-    
-    <p> Number of exercises: { exerciseNo1 + exerciseNo2 + exerciseNo3} </p>
-
+      <p> Number of exercises: {exerciseNo1 + exerciseNo2 + exerciseNo3} </p>
     </>
-  )
-}
+  );
+};
 
 const App = () => {
-  const course = 'Half Stack application development'
-  const part1 = 'Fundamentals of React'
-  const exercises1 = 10
-  const part2 = 'Using props to pass data'
-  const exercises2 = 7
-  const part3 = 'State of component'
-  const exercises3 = 14
+  const course = "Half Stack application development";
+  const part1 = {
+    name: "Fundamentals of React",
+    exercises: 10,
+  };
 
-  return(
+  const part2 = {
+    name: "Using props to pass data",
+    exercises: 7,
+  };
+
+  const part3 = {
+    name: "State of a component",
+    exercises: 14,
+  };
+
+  return (
     <>
-      <Header
-      
-        courseTitle = {course}
-
-      />
-      <Content
-
-        partNo1 = {part1}
-        partNo2 = {part2}
-        partNo3 = {part3}
-        exerciseNo1 = {exercises1}
-        exerciseNo2 = {exercises2}
-        exerciseNo3 = {exercises3}
-
-      />
+      <Header courseTitle={course} />
+      <Content part1={part1} part2={part2} part3={part3} />
 
       <Total
-        exerciseNo1 = {exercises1}
-        exerciseNo2 = {exercises2}
-        exerciseNo3 = {exercises3}
+        exerciseNo1={part1.exercises}
+        exerciseNo2={part2.exercises}
+        exerciseNo3={part3.exercises}
       />
-
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
+
