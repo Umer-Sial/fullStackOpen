@@ -46,32 +46,34 @@ const Total = ({ parts }) => {
 };
 
 const App = () => {
-  const course = "Half Stack application development";
+  const course = {
+    name: "Half Stack application development",
 
-  const parts = [
-    {
-      name: "Fundamentals of React",
-      exercises: 10,
-    },
+    parts: [
+      {
+        name: "Fundamentals of React",
+        exercises: 10,
+      },
 
-    {
-      name: "Using props to pass data",
-      exercises: 7,
-    },
+      {
+        name: "Using props to pass data",
+        exercises: 7,
+      },
 
-    {
-      name: "State of a component",
-      exercises: 14,
-    },
-  ];
+      {
+        name: "State of a component",
+        exercises: 14,
+      },
+    ],
+  };
 
   return (
     <>
-      <Header courseTitle={course} />
+      <Header courseTitle={course.name} />
 
-      <Content parts={parts} />
+      <Content parts={course.parts} />
 
-      <Total parts={parts} />
+      <Total parts={course.parts} />
     </>
   );
 };
