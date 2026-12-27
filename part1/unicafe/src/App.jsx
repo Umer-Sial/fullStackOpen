@@ -8,6 +8,24 @@ const Button = ({ onClick, text }) => {
   );
 };
 
+const Statistics = ({ good, neutral, bad }) => {
+  const total = good + neutral + bad;
+  const avg = good * 1 + neutral * 0 + bad * -1;
+  const totalAvg = avg / total;
+  const positiveFb = (good / total) * 100;
+
+  return (
+    <>
+      <h1>Statistics</h1>
+      <p>Good: {good}</p>
+      <p>Neutral: {neutral}</p>
+      <p>Bad: {bad}</p>
+      <p>Total: {total}</p>
+      <p>Average: {totalAvg}</p>
+      <p>Positive: {positiveFb} %</p>
+    </>
+  );
+};
 const App = () => {
   const [good, setGood] = useState(0);
   const [neutral, setNeutral] = useState(0);
@@ -22,10 +40,6 @@ const App = () => {
   const handleNeutralClick = () => {
     setNeutral(neutral + 1);
   };
-  const total = good + bad + neutral;
-  const avg = good * 1 + neutral * 0 + bad * -1;
-  const totalAvg = avg / total;
-  const positiveFb = (good / total) * 100;
 
   return (
     <>
@@ -34,13 +48,7 @@ const App = () => {
       <Button onClick={handleNeutralClick} text="Neutral" />
       <Button onClick={handleBadClick} text="Bad" />
       <br />
-      <h1>Statistics</h1>
-      <p>Good: {good}</p>
-      <p>Neutral: {neutral}</p>
-      <p>Bad: {bad}</p>
-      <p>Total: {total}</p>
-      <p>Average: {totalAvg}</p>
-      <p>Positive: {positiveFb} %</p>
+      <Statistics good={good} neutral={neutral} bad={bad} />
     </>
   );
 };
