@@ -10,9 +10,10 @@ const Button = ({ onClick, text }) => {
 const StatisticsLine = ({ text, value }) => {
   return (
     <>
-      <p>
-        {text}: {value}
-      </p>
+      <tr>
+        <td>{text}</td>
+        <td>{value}</td>
+      </tr>
     </>
   );
 };
@@ -23,7 +24,6 @@ const Statistics = ({ good, neutral, bad }) => {
   const totalAvg = avg / total;
   const positiveFb = (good / total) * 100;
   if (good === 0 && neutral === 0 && bad === 0) {
-    console.log("isit working");
     return (
       <>
         <h1>Statistics</h1>
@@ -34,12 +34,16 @@ const Statistics = ({ good, neutral, bad }) => {
   return (
     <>
       <h1>Statistics</h1>
-      <StatisticsLine text="Good" value={good} />
-      <StatisticsLine text="Neutral" value={neutral} />
-      <StatisticsLine text="Bad" value={bad} />
-      <StatisticsLine text="Total" value={total} />
-      <StatisticsLine text="Average" value={totalAvg} />
-      <StatisticsLine text="Positive Feedback" value={`${positiveFb} %`} />
+      <table>
+        <tbody>
+          <StatisticsLine text="Good" value={good} />
+          <StatisticsLine text="Neutral" value={neutral} />
+          <StatisticsLine text="Bad" value={bad} />
+          <StatisticsLine text="Total" value={total} />
+          <StatisticsLine text="Average" value={totalAvg} />
+          <StatisticsLine text="Positive Feedback" value={`${positiveFb} %`} />
+        </tbody>
+      </table>
     </>
   );
 };
