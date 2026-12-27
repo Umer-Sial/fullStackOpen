@@ -22,11 +22,15 @@ const App = () => {
   const handleNeutralClick = () => {
     setNeutral(neutral + 1);
   };
+  const total = good + bad + neutral;
+  const avg = good * 1 + neutral * 0 + bad * -1;
+  const totalAvg = avg / total;
+  const positiveFb = (good / total) * 100;
 
   return (
     <>
-      <h1>give feedbck</h1>
-      <Button onClick={handleGoodClick} text="good" />
+      <h1>give feedback</h1>
+      <Button onClick={handleGoodClick} text="Good" />
       <Button onClick={handleNeutralClick} text="Neutral" />
       <Button onClick={handleBadClick} text="Bad" />
       <br />
@@ -34,6 +38,9 @@ const App = () => {
       <p>Good: {good}</p>
       <p>Neutral: {neutral}</p>
       <p>Bad: {bad}</p>
+      <p>Total: {total}</p>
+      <p>Average: {totalAvg}</p>
+      <p>Positive: {positiveFb} %</p>
     </>
   );
 };
