@@ -12,13 +12,31 @@ const App = () => {
     "The only way to go fast, is to go well.",
   ];
   const [selected, setSelected] = useState(0);
+  const [votes, setVotes] = useState(new Array(anecdotes.length).fill(0));
+
   const randomQuote = () => {
     setSelected(Math.floor(Math.random() * anecdotes.length));
   };
+
+  const handleVote = () => {
+    const copy = [...votes];
+    copy[selected] += 1;
+    setVotes(copy);
+  };
+  const highest = votes.indexOf(Math.max(...votes));
+  console.log(highest);
   return (
     <>
+      <h1>Anecdote of the day </h1>
       <p>{anecdotes[selected]}</p>
+      <p>
+        <strong>Votes: {votes[selected]}</strong>
+      </p>
+      <button onClick={handleVote}>Vote</button>
       <button onClick={randomQuote}>Next Quote</button>
+      <br />
+      <h1>Anecdote with most votes</h1>
+      <p>{anecdotes[highest]}</p>
     </>
   );
 };
