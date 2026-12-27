@@ -13,7 +13,15 @@ const Statistics = ({ good, neutral, bad }) => {
   const avg = good * 1 + neutral * 0 + bad * -1;
   const totalAvg = avg / total;
   const positiveFb = (good / total) * 100;
-
+  if (good === 0 && neutral === 0 && bad === 0) {
+    console.log("isit working");
+    return (
+      <>
+        <h1>Statistics</h1>
+        <p>No feedback given </p>
+      </>
+    );
+  }
   return (
     <>
       <h1>Statistics</h1>
