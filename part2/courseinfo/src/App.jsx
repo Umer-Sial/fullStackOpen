@@ -30,12 +30,28 @@ const Part = ({ part }) => {
   );
 };
 
+const Total = ({ course }) => {
+  let totalExercises = 0;
+  course.parts?.forEach((part) => {
+    totalExercises += part.exercises;
+  });
+  return (
+    <>
+      <p>
+        {" "}
+        <strong> Total Exercises: {totalExercises} </strong>{" "}
+      </p>
+    </>
+  );
+};
+
 const Content = ({ course }) => {
   return (
     <>
       {course.parts.map((part) => (
         <Part key={part.id} part={part} />
       ))}
+      <Total course={course} />
     </>
   );
 };
