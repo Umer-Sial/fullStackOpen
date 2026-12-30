@@ -8,8 +8,6 @@ const Course = ({ course }) => {
 };
 
 const Header = ({ courseTitle }) => {
-  console.log("header component working");
-
   return (
     <>
       <h1>{courseTitle}</h1>
@@ -18,9 +16,6 @@ const Header = ({ courseTitle }) => {
 };
 
 const Part = ({ part }) => {
-  console.log("part working?");
-  console.log(part);
-  console.log(part.name);
   return (
     <>
       <p>
@@ -31,15 +26,14 @@ const Part = ({ part }) => {
 };
 
 const Total = ({ course }) => {
-  let totalExercises = 0;
-  course.parts?.forEach((part) => {
-    totalExercises += part.exercises;
-  });
+  const result = course.parts?.reduce((acc, obj) => {
+    return acc + obj.exercises;
+  }, 0);
+
   return (
     <>
       <p>
-        {" "}
-        <strong> Total Exercises: {totalExercises} </strong>{" "}
+        <strong>Total Exercises: {result}</strong>
       </p>
     </>
   );
