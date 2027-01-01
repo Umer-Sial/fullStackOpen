@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+import Filter from "./components/Filter";
+import PersonForm from "./components/PersonForm";
+import ListDisplay from "./components/ListDisplay";
+
 const App = () => {
   const [persons, setPersons] = useState([
     { name: "Arto Hellas", number: "040-123456", id: 1 },
@@ -61,44 +65,21 @@ const App = () => {
   return (
     <>
       <h2>PhoneBook</h2>
-      <div>
-        Filter:{" "}
-        <input
-          value={searchQuery}
-          onChange={handleSearchPerson}
-          placeholder="Search a Person"
-        />
-      </div>
+
+      <Filter value={searchQuery} onChange={handleSearchPerson} />
+
       <h2>Add new Entries:</h2>
-      <form onSubmit={addPerson}>
-        <div>
-          name:{" "}
-          <input
-            value={newName}
-            onChange={handleAddPerson}
-            placeholder="Add a new Person:"
-          />
-        </div>
-        <div>
-          number:{" "}
-          <input
-            value={newNumber}
-            onChange={handleAddNumber}
-            placeholder="Add a Number:"
-          />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
+
+      <PersonForm
+        onSubmit={addPerson}
+        newName={newName}
+        handleAddPerson={handleAddPerson}
+        newNumber={newNumber}
+        handleAddNumber={handleAddNumber}
+      />
+
       <h2>Numbers</h2>
-      <ul>
-        {filteredPersons.map((p) => (
-          <li key={p.id}>
-            {p.name} {p.number}
-          </li>
-        ))}
-      </ul>
+      <ListDisplay filteredPersons={filteredPersons} />
     </>
   );
 };
