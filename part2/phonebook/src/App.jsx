@@ -1,19 +1,27 @@
 import { useState } from "react";
 
 const App = () => {
-  const [person, setPerson] = useState([]);
+  const [persons, setPersons] = useState([]);
 
   const [newName, setNewName] = useState("add a new person");
 
   const addPerson = (event) => {
     event.preventDefault();
 
+    const nameExists = persons.some(
+      (p) => p.name.toLowerCase() === newName.trim().toLowerCase(),
+    );
+    // console.log(nameExists);
+    if (nameExists) {
+      alert(`${newName} is already added to phonebook`);
+      return;
+    }
     const personObject = {
       name: newName,
-      id: String(person.length + 1),
+      id: String(persons.length + 1),
     };
 
-    setPerson(person.concat(personObject));
+    setPersons(persons.concat(personObject));
     setNewName("");
 
     // console.log("button clicked ", event.target);
@@ -36,7 +44,7 @@ const App = () => {
         </div>
       </form>
       <h2>Numbers</h2>
-      {person.map((p) => (
+      {persons.map((p) => (
         <p key={p.id}>{p.name}</p>
       ))}
       <div>debug: {newName}</div>
