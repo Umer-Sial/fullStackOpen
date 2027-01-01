@@ -3,7 +3,9 @@ import { useState } from "react";
 const App = () => {
   const [persons, setPersons] = useState([]);
 
-  const [newName, setNewName] = useState("add a new person");
+  const [newName, setNewName] = useState("");
+
+  const [newNumber, setNewNumber] = useState("");
 
   const addPerson = (event) => {
     event.preventDefault();
@@ -19,10 +21,12 @@ const App = () => {
     const personObject = {
       name: newName,
       id: String(persons.length + 1),
+      number: newNumber,
     };
 
     setPersons(persons.concat(personObject));
     setNewName("");
+    setNewNumber("");
 
     // console.log("button clicked ", event.target);
   };
@@ -32,12 +36,30 @@ const App = () => {
     setNewName(event.target.value);
   };
 
+  const handleAddNumber = (event) => {
+    //console.log(event.target.value);
+    setNewNumber(event.target.value);
+  };
+
   return (
     <>
       <h2>PhoneBook</h2>
       <form onSubmit={addPerson}>
         <div>
-          name: <input value={newName} onChange={handleAddPerson} />
+          name:{" "}
+          <input
+            value={newName}
+            onChange={handleAddPerson}
+            placeholder="Add a new Person:"
+          />
+        </div>
+        <div>
+          number:{" "}
+          <input
+            value={newNumber}
+            onChange={handleAddNumber}
+            placeholder="Add a Number:"
+          />
         </div>
         <div>
           <button type="submit">add</button>
@@ -45,7 +67,9 @@ const App = () => {
       </form>
       <h2>Numbers</h2>
       {persons.map((p) => (
-        <p key={p.id}>{p.name}</p>
+        <p key={p.id}>
+          {p.name} {p.number}
+        </p>
       ))}
       <div>debug: {newName}</div>
     </>
